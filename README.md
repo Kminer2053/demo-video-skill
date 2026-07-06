@@ -10,7 +10,11 @@ Works with **Claude Code · Cursor · Windsurf · GitHub Copilot · Codex · Gem
 
 <sub>English · [한국어 README](README.ko.md)</sub>
 
-![how it works](assets/pipeline.svg)
+<br>
+
+![sample demo produced by this skill](assets/demo.gif)
+
+<sub>☝️ This clip was produced by the skill itself — driving a real running web app, with the subtitle bar, feature label, fake cursor and zoom all baked in code, and the "AI is analyzing" wait auto-compressed. &nbsp;·&nbsp; [▶ Full-quality MP4](assets/demo.mp4)</sub>
 
 </div>
 
@@ -29,6 +33,14 @@ This skill makes a coding agent do it **entirely in code**, so it's *repeatable*
 - 🤖 **Agent-agnostic.** One shared playbook + scripts, with a thin entry file for every major coding agent.
 
 > Built and proven on a real 10-scene product feature demo (scenes 0–9 + a ~6.5-minute montage), same pipeline the original user approved for release.
+
+---
+
+## How it works
+
+Your running app goes in, a finished `.mp4` comes out — no recorder in the loop.
+
+![how it works](assets/pipeline.svg)
 
 ---
 
@@ -149,7 +161,10 @@ demo-video-skill/
 ├── scripts/
 │   ├── cap_scene.template.js         # scene-capture skeleton (cross-platform Chrome)
 │   └── postprocess.sh                # ffmpeg recipes: speedup · montage · concat · spotcheck
-├── assets/                           # the diagrams in this README
+├── examples/ask-docs/                # runnable worked example that produced assets/demo.gif
+│   ├── app.html                      #   self-contained demo app (simulated LLM wait)
+│   └── capture.js                    #   the showcase capture scene
+├── assets/                           # diagrams + the sample demo.gif / demo.mp4
 └── install.sh                        # copy the right entry files into your project
 ```
 

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Docs</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#111a2e; --panel2:#0f1730; --line:#22304d;
+    --text:#e8edf7; --muted:#8b98b3; --blue:#3b82f6; --blue2:#60a5fa; --green:#34d399;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:
+      radial-gradient(1200px 600px at 80% -10%, #16224a 0%, transparent 55%),
+      radial-gradient(900px 500px at -10% 110%, #0f2a3a 0%, transparent 50%),
+      var(--bg);
+    color:var(--text);font:400 16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    display:flex;min-height:100%}
+  /* sidebar */
+  .side{width:240px;flex:0 0 240px;background:rgba(9,13,26,.75);border-right:1px solid var(--line);padding:24px 18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin-bottom:28px}
+  .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--blue),#22d3ee);display:flex;align-items:center;justify-content:center;font-size:17px}
+  .nav a{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;margin-bottom:4px}
+  .nav a.active{background:rgba(59,130,246,.16);color:#dbeafe}
+  .nav a:hover{color:#dbeafe}
+  .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.5}
+  /* main */
+  main{flex:1;padding:54px 64px;max-width:1180px}
+  h1{font-size:34px;font-weight:800;margin:0 0 6px;letter-spacing:-.5px}
+  .sub{color:var(--muted);font-size:17px;margin-bottom:34px}
+  .searchrow{display:flex;gap:14px;margin-bottom:30px}
+  .search{flex:1;position:relative}
+  .search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);opacity:.5}
+  #q{width:100%;padding:19px 20px 19px 52px;font-size:18px;color:var(--text);
+     background:var(--panel);border:1.5px solid var(--line);border-radius:14px;outline:none}
+  #q:focus{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(59,130,246,.15)}
+  #ask{padding:0 34px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--blue),#2563eb);
+       border:none;border-radius:14px;cursor:pointer;white-space:nowrap;box-shadow:0 8px 20px rgba(37,99,235,.35)}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .chip{padding:8px 15px;font-size:14px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px}
+  /* result area */
+  #stage{margin-top:30px;min-height:340px}
+  .thinking{display:none;align-items:center;gap:16px;padding:26px 28px;background:var(--panel);border:1px solid var(--line);border-radius:16px;color:var(--muted);font-size:17px;font-weight:600}
+  .spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--blue2);border-radius:50%;animation:sp 0.8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .answer{display:none;animation:rise .5s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:30px 34px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .ansHead{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;color:var(--green);margin-bottom:16px;letter-spacing:.3px}
+  .check{width:26px;height:26px;border-radius:50%;background:rgba(52,211,153,.16);display:flex;align-items:center;justify-content:center;color:var(--green);font-weight:900}
+  .ansBody{font-size:20px;line-height:1.65;color:#eef3fb}
+  .ansBody b{color:#fff}
+  .cites{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .cite{display:flex;align-items:center;gap:9px;padding:11px 16px;background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.35);border-radius:12px;font-size:14px;color:#bfdbfe;font-weight:600}
+  .cite .n{width:20px;height:20px;border-radius:6px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+  .conf{margin-top:20px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+  .bar{flex:1;max-width:260px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar > i{display:block;height:100%;width:94%;background:linear-gradient(90deg,var(--green),#22d3ee)}
+</style>
+</head>
+<body>
+  <aside class="side">
+    <div class="brand"><span class="logo">🔎</span> Ask&nbsp;Docs</div>
+    <nav class="nav">
+      <a class="active" href="#"><span class="dot"></span> Search</a>
+      <a href="#"><span class="dot"></span> Collections</a>
+      <a href="#"><span class="dot"></span> Sources</a>
+      <a href="#"><span class="dot"></span> History</a>
+      <a href="#"><span class="dot"></span> Settings</a>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>AI knowledge search</h1>
+    <div class="sub">Ask in plain language — answers are grounded in your team's docs, with citations.</div>
+
+    <div class="searchrow">
+      <div class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b98b3" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input id="q" placeholder="Ask anything about your product docs…" autocomplete="off">
+      </div>
+      <button id="ask">Search</button>
+    </div>
+    <div class="chips">
+      <span class="chip">↩ refunds &amp; billing</span>
+      <span class="chip">🔐 SSO setup</span>
+      <span class="chip">📦 export limits</span>
+      <span class="chip">⚙️ API rate limits</span>
+    </div>
+
+    <div id="stage">
+      <div class="thinking" id="thinking"><span class="spin"></span> Analyzing your docs…</div>
+
+      <div class="answer" id="answer">
+        <div class="card">
+          <div class="ansHead"><span class="check">✓</span> ANSWER · grounded in 3 sources</div>
+          <div class="ansBody">
+            Annual plans can be refunded <b>within 14 days</b> of purchase for a full refund.
+            After 14 days, cancellation stops the next renewal but the current term is
+            <b>non-refundable</b>. Downgrades take effect at the start of the next billing cycle.
+          </div>
+          <div class="cites">
+            <span class="cite"><span class="n">1</span> Billing Policy · §4.2</span>
+            <span class="cite"><span class="n">2</span> Terms of Service · Refunds</span>
+            <span class="cite"><span class="n">3</span> Help Center · "Cancel my plan"</span>
+          </div>
+          <div class="conf"><span>Confidence</span><span class="bar"><i></i></span><span>94%</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<script>
+  const ask = document.getElementById('ask');
+  const think = document.getElementById('thinking');
+  const ans = document.getElementById('answer');
+  ask.addEventListener('click', () => {
+    ans.style.display = 'none';
+    think.style.display = 'flex';
+    // Simulated LLM latency — the dead-air the skill compresses with ffmpeg.
+    setTimeout(() => {
+      think.style.display = 'none';
+      ans.style.display = 'block';
+    }, 3500);
+  });
+</script>
+</body>
+</html>

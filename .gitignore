@@ -10,7 +10,10 @@ final/
 *.webm
 *.mp4
 *.png
+# ...but keep the committed sample video + diagrams in assets/
 !assets/*.png
+!assets/*.mp4
+!assets/*.gif
 
 # scratch
 /tmp/

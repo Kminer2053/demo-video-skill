@@ -10,7 +10,11 @@
 
 <sub><a href="README.md">English</a> · 한국어</sub>
 
-![동작 원리](assets/pipeline.svg)
+<br>
+
+![이 스킬로 만든 샘플 데모](assets/demo.gif)
+
+<sub>☝️ 이 클립은 스킬이 직접 만들었다 — 실제로 돌아가는 웹앱을 조작하며 자막바·기능 라벨·가짜 커서·줌을 코드로 굽고, "AI 분석중" 대기를 자동 압축했다. &nbsp;·&nbsp; [▶ 고화질 MP4](assets/demo.mp4)</sub>
 
 </div>
 
@@ -29,6 +33,14 @@
 - 🤖 **에이전트 무관.** 공용 플레이북·스크립트 하나에, 주요 코딩 에이전트별 얇은 진입 파일만 얹었다.
 
 > 실제 제품 기능시연(씬 0~9 + 약 6.5분 합본)에서 확정·검증된 파이프라인 — 원 사용자가 릴리스용으로 승인한 것과 동일.
+
+---
+
+## 동작 원리
+
+돌아가는 앱이 들어가면 완성된 `.mp4`가 나온다 — 중간에 녹화기는 없다.
+
+![동작 원리](assets/pipeline.svg)
 
 ---
 
@@ -149,7 +161,10 @@ demo-video-skill/
 ├── scripts/
 │   ├── cap_scene.template.js         # 씬 캡처 골격 (크로스플랫폼 Chrome)
 │   └── postprocess.sh                # ffmpeg 레시피: speedup · montage · concat · spotcheck
-├── assets/                           # 이 README의 다이어그램들
+├── examples/ask-docs/                # assets/demo.gif를 만든 실행 가능한 예제
+│   ├── app.html                      #   자체 완결형 데모 앱 (LLM 대기 시뮬레이션)
+│   └── capture.js                    #   특장점 시연 캡처 씬
+├── assets/                           # 다이어그램 + 샘플 demo.gif / demo.mp4
 └── install.sh                        # 알맞은 진입 파일을 프로젝트에 복사
 ```
 
