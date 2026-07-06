@@ -3,15 +3,22 @@
 # 🎬 demo-video-skill
 
 **Auto-produce a polished feature-demo video of your local web app — no screen recorder, no editor.**<br>
-<sub>녹화 앱도 편집기도 없이, 로컬 웹앱의 기능 시연 영상을 알아서 만들어 준다.</sub>
+<sub>녹화 앱도 편집기도 없이 로컬 웹앱의 기능 시연 영상을 자동으로 만드는 에이전트 스킬입니다.</sub>
+
+![Playwright](https://img.shields.io/badge/Playwright-headless-2EAD33?logo=playwright&logoColor=white)
+![ffmpeg](https://img.shields.io/badge/ffmpeg-post--process-388E3C?logo=ffmpeg&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=nodedotjs&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-macOS%20·%20Linux%20·%20Windows-555555)
+![Agents](https://img.shields.io/badge/Agents-7%20coding%20agents-5E35B1)
+![License](https://img.shields.io/badge/License-MIT-EAB308)
 
 A portable agent skill that drives your *real* running app headlessly with **Playwright**, bakes a subtitle bar, feature label, smooth fake cursor and zoom into the frame **in code**, and speed-compresses LLM/loading dead-air with **ffmpeg** into a finished `.mp4`.
 
-<sub>실제로 돌아가는 앱을 Playwright 헤드리스로 조작·녹화하고, 자막바·기능 라벨·가짜 커서·줌을 코드로 굽고, LLM 대기 구간은 ffmpeg로 배속 압축해 완성된 `.mp4`를 뽑아 주는, 어디든 옮겨 쓸 수 있는 에이전트 스킬이다.</sub>
+<sub>실제로 돌아가는 앱을 Playwright 헤드리스로 조작·녹화하고, 자막바·기능 라벨·가짜 커서·줌을 코드로 굽고, LLM 대기 구간은 ffmpeg로 배속 압축해 완성된 `.mp4`를 뽑아 주는, 어디든 옮겨 쓸 수 있는 에이전트 스킬입니다.</sub>
 
 Works with **Claude Code · Cursor · Windsurf · GitHub Copilot · Codex · Gemini CLI · Aider** and any other agent.
 
-<sub>Claude Code · Cursor · Windsurf · GitHub Copilot · Codex · Gemini CLI · Aider 등 어떤 에이전트에서도 그대로 동작한다.</sub>
+<sub>Claude Code · Cursor · Windsurf · GitHub Copilot · Codex · Gemini CLI · Aider 등 어떤 에이전트에서도 그대로 동작합니다.</sub>
 
 <sub>English · [한국어 README](README.ko.md)</sub>
 
