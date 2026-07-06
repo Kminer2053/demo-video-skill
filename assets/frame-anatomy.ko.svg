@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',-apple-system,Roboto,sans-serif">
+  <rect width="1080" height="660" rx="18" fill="#0f1220"/>
+  <text x="40" y="46" fill="#e5e7eb" font-size="24" font-weight="700">구워진 프레임 한 장의 구조</text>
+  <text x="40" y="72" fill="#9ca3af" font-size="15">1920×1080 · 아래 요소는 전부 코드로 그린다. 편집기도, 녹화 앱도 없다.</text>
+
+  <!-- video frame -->
+  <g transform="translate(160,100)">
+    <rect width="760" height="428" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+    <rect x="0" y="0" width="760" height="40" rx="10" fill="#1e293b"/>
+    <circle cx="22" cy="20" r="5" fill="#ef4444"/><circle cx="40" cy="20" r="5" fill="#fbbf24"/><circle cx="58" cy="20" r="5" fill="#34d399"/>
+    <rect x="90" y="12" width="380" height="16" rx="8" fill="#0b1220"/>
+    <text x="104" y="24" fill="#64748b" font-size="11">localhost:3000 — 실제로 돌아가는 내 앱</text>
+    <rect x="16" y="56" width="150" height="356" rx="8" fill="#1e293b"/>
+    <rect x="30" y="76" width="120" height="12" rx="6" fill="#334155"/>
+    <rect x="30" y="100" width="96" height="12" rx="6" fill="#334155"/>
+    <rect x="30" y="124" width="110" height="12" rx="6" fill="#2563eb" opacity="0.6"/>
+    <rect x="30" y="148" width="88" height="12" rx="6" fill="#334155"/>
+    <rect x="182" y="56" width="562" height="112" rx="8" fill="#111a2e"/>
+    <rect x="200" y="76" width="300" height="16" rx="8" fill="#3b4a63"/>
+    <rect x="200" y="104" width="520" height="10" rx="5" fill="#26324a"/>
+    <rect x="200" y="122" width="500" height="10" rx="5" fill="#26324a"/>
+    <rect x="200" y="140" width="460" height="10" rx="5" fill="#26324a"/>
+    <rect x="182" y="180" width="562" height="146" rx="8" fill="#0d1830" stroke="#60a5fa" stroke-width="2.5"/>
+    <circle cx="212" cy="208" r="8" fill="#34d399"/>
+    <rect x="232" y="202" width="360" height="12" rx="6" fill="#4b5f80"/>
+    <rect x="200" y="238" width="520" height="9" rx="4" fill="#2a3852"/>
+    <rect x="200" y="256" width="486" height="9" rx="4" fill="#2a3852"/>
+    <rect x="200" y="274" width="510" height="9" rx="4" fill="#2a3852"/>
+    <rect x="200" y="292" width="300" height="9" rx="4" fill="#2a3852"/>
+
+    <!-- (1) subtitle bar -->
+    <rect x="196" y="342" width="368" height="44" rx="10" fill="#0f121c" opacity="0.9"/>
+    <text x="380" y="370" fill="#ffffff" font-size="15" font-weight="600" text-anchor="middle">그래프 RAG로 사내 지식을 쉽게 찾는다</text>
+
+    <!-- (2) label -->
+    <rect x="16" y="394" width="150" height="32" rx="8" fill="#2563eb"/>
+    <text x="30" y="415" fill="#ffffff" font-size="14" font-weight="700">3. AI 지식 검색</text>
+
+    <!-- (3) fake cursor -->
+    <g transform="translate(560,224)">
+      <path d="M0 0 L20 12 L11 13 L16 24 L12 26 L7 15 L0 20 Z" fill="#000" stroke="#fff" stroke-width="1.6"/>
+    </g>
+  </g>
+
+  <!-- callouts -->
+  <g font-size="13" fill="#e5e7eb">
+    <!-- subtitle -->
+    <line x1="540" y1="628" x2="540" y2="528" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="540" cy="528" r="3" fill="#f472b6"/>
+    <rect x="360" y="606" width="344" height="30" rx="6" fill="#2a1526" stroke="#f472b6" stroke-width="1"/>
+    <text x="376" y="625" fill="#f9a8d4"><tspan font-weight="700">자막바</tspan> — 가치 한 문장, &lt;html&gt;에 주입</text>
+
+    <!-- label -->
+    <line x1="150" y1="600" x2="230" y2="520" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="230" cy="520" r="3" fill="#60a5fa"/>
+    <rect x="30" y="586" width="214" height="30" rx="6" fill="#122036" stroke="#2563eb" stroke-width="1"/>
+    <text x="46" y="605" fill="#93c5fd"><tspan font-weight="700">기능 라벨</tspan> — N. 기능 이름</text>
+
+    <!-- cursor -->
+    <line x1="900" y1="300" x2="732" y2="330" stroke="#e5e7eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="732" cy="330" r="3" fill="#e5e7eb"/>
+    <rect x="900" y="286" width="164" height="48" rx="6" fill="#1b2130" stroke="#64748b" stroke-width="1"/>
+    <text x="916" y="306" fill="#e5e7eb"><tspan font-weight="700">가짜 커서</tspan></text>
+    <text x="916" y="324" fill="#9ca3af" font-size="12">CSS로 부드럽게 이동</text>
+
+    <!-- zoom ring -->
+    <line x1="900" y1="404" x2="748" y2="360" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="748" cy="360" r="3" fill="#60a5fa"/>
+    <rect x="900" y="390" width="164" height="48" rx="6" fill="#0d1830" stroke="#60a5fa" stroke-width="1"/>
+    <text x="916" y="410" fill="#bfdbfe"><tspan font-weight="700">줌 1.35배</tspan></text>
+    <text x="916" y="428" fill="#9ca3af" font-size="12">결정적 순간, 결과에</text>
+  </g>
+</svg>

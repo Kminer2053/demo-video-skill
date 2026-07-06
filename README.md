@@ -2,11 +2,16 @@
 
 # 🎬 demo-video-skill
 
-**Auto-produce a polished feature-demo video of your local web app — no screen recorder, no editor.**
+**Auto-produce a polished feature-demo video of your local web app — no screen recorder, no editor.**<br>
+<sub>녹화 앱도 편집기도 없이, 로컬 웹앱의 기능 시연 영상을 알아서 만들어 준다.</sub>
 
 A portable agent skill that drives your *real* running app headlessly with **Playwright**, bakes a subtitle bar, feature label, smooth fake cursor and zoom into the frame **in code**, and speed-compresses LLM/loading dead-air with **ffmpeg** into a finished `.mp4`.
 
+<sub>실제로 돌아가는 앱을 Playwright 헤드리스로 조작·녹화하고, 자막바·기능 라벨·가짜 커서·줌을 코드로 굽고, LLM 대기 구간은 ffmpeg로 배속 압축해 완성된 `.mp4`를 뽑아 주는, 어디든 옮겨 쓸 수 있는 에이전트 스킬이다.</sub>
+
 Works with **Claude Code · Cursor · Windsurf · GitHub Copilot · Codex · Gemini CLI · Aider** and any other agent.
+
+<sub>Claude Code · Cursor · Windsurf · GitHub Copilot · Codex · Gemini CLI · Aider 등 어떤 에이전트에서도 그대로 동작한다.</sub>
 
 <sub>English · [한국어 README](README.ko.md)</sub>
 
@@ -161,10 +166,10 @@ demo-video-skill/
 ├── scripts/
 │   ├── cap_scene.template.js         # scene-capture skeleton (cross-platform Chrome)
 │   └── postprocess.sh                # ffmpeg recipes: speedup · montage · concat · spotcheck
-├── examples/ask-docs/                # runnable worked example that produced assets/demo.gif
-│   ├── app.html                      #   self-contained demo app (simulated LLM wait)
-│   └── capture.js                    #   the showcase capture scene
-├── assets/                           # diagrams + the sample demo.gif / demo.mp4
+├── examples/ask-docs/                # runnable worked example that produced the sample videos
+│   ├── app.html · app.ko.html        #   self-contained demo app (EN / KO)
+│   └── capture.js · capture.ko.js    #   the showcase capture scene (EN / KO)
+├── assets/                           # diagrams + sample videos (EN *.svg·gif, KO *.ko.svg·*.ko.gif)
 └── install.sh                        # copy the right entry files into your project
 ```
 

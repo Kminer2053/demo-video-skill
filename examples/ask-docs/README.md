@@ -8,6 +8,9 @@ that drives it.
   ~3.5s LLM latency (`setTimeout`), which is the dead-air the skill compresses.
 - **`capture.js`** — the showcase scene: intro subtitle → fake cursor + real typing → detected LLM
   wait → result → zoom → outro. Emits `{ waitMs, webm }`.
+- **`app.ko.html` · `capture.ko.js`** — the Korean-localized variant that produced
+  [`assets/demo.ko.gif`](../../assets/demo.ko.gif) (used in [README.ko.md](../../README.ko.md)).
+  Same flow, Korean UI and subtitles. Serve `app.ko.html` and run `capture.ko.js` the same way.
 
 ## Reproduce it
 

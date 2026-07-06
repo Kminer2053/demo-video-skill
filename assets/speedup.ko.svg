@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 360" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',-apple-system,Roboto,sans-serif">
+  <rect width="1080" height="360" rx="18" fill="#0f1220"/>
+  <text x="40" y="46" fill="#e5e7eb" font-size="24" font-weight="700">대기 구간 압축 트릭</text>
+  <text x="40" y="72" fill="#9ca3af" font-size="15">LLM·로딩 대기만 압축한다. 실제 조작은 정속 그대로 둔다.</text>
+
+  <!-- BEFORE -->
+  <text x="40" y="122" fill="#9ca3af" font-size="14" font-weight="700">원본 캡처</text>
+  <g transform="translate(40,134)">
+    <rect x="0" y="0" width="180" height="46" rx="6" fill="#2563eb"/>
+    <text x="90" y="28" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">조작</text>
+
+    <rect x="182" y="0" width="620" height="46" rx="6" fill="#3a2a12" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="492" y="23" fill="#fbbf24" font-size="13" text-anchor="middle" font-weight="700">LLM 대기 — 28초 멍때림</text>
+    <text x="492" y="40" fill="#a1743a" font-size="11" text-anchor="middle">여기서 시청자가 이탈한다</text>
+
+    <rect x="804" y="0" width="156" height="46" rx="6" fill="#2563eb"/>
+    <text x="882" y="28" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">결과</text>
+  </g>
+  <text x="40" y="206" fill="#64748b" font-size="12">총 ≈ 42초</text>
+
+  <!-- arrow -->
+  <g transform="translate(486,224)">
+    <path d="M0 0 L0 22" stroke="#34d399" stroke-width="2.5" marker-end="url(#ar2)"/>
+    <text x="16" y="18" fill="#34d399" font-size="13" font-weight="700">ffmpeg — [A,B] 구간만 9배속</text>
+  </g>
+
+  <!-- AFTER -->
+  <text x="40" y="278" fill="#9ca3af" font-size="14" font-weight="700">완성 클립</text>
+  <g transform="translate(40,290)">
+    <rect x="0" y="0" width="180" height="46" rx="6" fill="#2563eb"/>
+    <text x="90" y="28" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">조작</text>
+
+    <rect x="182" y="0" width="70" height="46" rx="6" fill="#134e33" stroke="#34d399" stroke-width="1.5"/>
+    <text x="217" y="23" fill="#6ee7b7" font-size="12" text-anchor="middle" font-weight="700">대기</text>
+    <text x="217" y="39" fill="#6ee7b7" font-size="11" text-anchor="middle">3초</text>
+
+    <rect x="254" y="0" width="156" height="46" rx="6" fill="#2563eb"/>
+    <text x="332" y="28" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">결과</text>
+  </g>
+  <text x="40" y="356" fill="#64748b" font-size="12">총 ≈ 17초 — 군더더기 없이 착 붙는다</text>
+
+  <defs>
+    <marker id="ar2" markerWidth="9" markerHeight="9" refX="4" refY="8" orient="auto">
+      <path d="M0 0 L8 0 L4 8 Z" fill="#34d399"/>
+    </marker>
+  </defs>
+</svg>
