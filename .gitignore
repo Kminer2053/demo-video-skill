@@ -1,0 +1,18 @@
+# dependencies (installed in a scratch dir, never committed)
+node_modules/
+package-lock.json
+package.json
+
+# capture / render artifacts
+clips_raw/
+clips/
+final/
+*.webm
+*.mp4
+*.png
+!assets/*.png
+
+# scratch
+/tmp/
+*.log
+.DS_Store

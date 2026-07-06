@@ -1,0 +1,178 @@
+<div align="center">
+
+# 🎬 demo-video-skill
+
+**Auto-produce a polished feature-demo video of your local web app — no screen recorder, no editor.**
+
+A portable agent skill that drives your *real* running app headlessly with **Playwright**, bakes a subtitle bar, feature label, smooth fake cursor and zoom into the frame **in code**, and speed-compresses LLM/loading dead-air with **ffmpeg** into a finished `.mp4`.
+
+Works with **Claude Code · Cursor · Windsurf · GitHub Copilot · Codex · Gemini CLI · Aider** and any other agent.
+
+<sub>English · [한국어 README](README.ko.md)</sub>
+
+![how it works](assets/pipeline.svg)
+
+</div>
+
+---
+
+## Why this exists
+
+Recording a product demo by hand is a chore: you screen-record with Cap/OBS, fumble the mouse, wait 30 seconds staring at an LLM spinner, then cut it all in an editor — and re-shoot the whole thing when one subtitle is wrong.
+
+This skill makes a coding agent do it **entirely in code**, so it's *repeatable* and *reviewable*:
+
+- 🎥 **No screen recorder.** Playwright records the real app headlessly at 1920×1080.
+- ✍️ **Overlays baked in code.** Subtitle bar, feature label, fake cursor, and zoom are injected as DOM/CSS — version them, tweak them, re-render for free.
+- ⚡ **Dead-air auto-compressed.** LLM/loading waits are detected (not guessed) and sped up 6–9× by ffmpeg. A 28-second wait becomes 3 seconds.
+- 🔁 **Second-level fixes.** "Text overlaps at 0:02" → change one line, re-render that one scene. No timeline scrubbing.
+- 🤖 **Agent-agnostic.** One shared playbook + scripts, with a thin entry file for every major coding agent.
+
+> Built and proven on a real 10-scene product feature demo (scenes 0–9 + a ~6.5-minute montage), same pipeline the original user approved for release.
+
+---
+
+## What the output looks like
+
+Every frame is composed by the script — this is what gets baked in:
+
+![anatomy of a baked frame](assets/frame-anatomy.svg)
+
+Three ideas make it work:
+
+1. **The overlay lives on `<html>`, not `<body>`.** Zoom applies a `transform` to `body`, so a subtitle/cursor placed under `<html>` is immune to the zoom and stays pin-sharp.
+2. **A fake SVG cursor with a CSS transition** stages the mouse — the real cursor is invisible in headless mode, and the transition *is* the cursor-smoothing you'd get from a recorder like Cap.
+3. **LLM/loading waits are detected with `waitForFunction`**, and the elapsed `waitMs` is recorded so ffmpeg can compress exactly that window — nothing else.
+
+![the dead-air trick](assets/speedup.svg)
+
+---
+
+## Quick start
+
+**Prerequisites:** Node.js 18+, `ffmpeg` on your `PATH`, and a Chromium-based browser (Chrome/Chromium/Edge — auto-detected).
+
+```bash
+# 1. Get the skill into your project (see per-agent install below), then:
+mkdir -p /tmp/demoscratch && cd /tmp/demoscratch
+npm i playwright-core
+# Chrome is auto-detected on macOS/Linux/Windows. Override if needed:
+#   export CHROME_PATH="/path/to/chrome"
+# No system Chrome? Fall back to Playwright's bundled build:
+#   npx playwright install chromium
+
+# 2. Have your app running (the skill NEVER kills a server you started)
+#    e.g. npm run dev  ->  http://localhost:3000
+
+# 3. Ask your agent, in plain language:
+#    "Make a demo video of the knowledge-search feature."
+```
+
+The agent then follows the workflow: **storyboard → your approval → one PoC scene → your approval → capture all scenes → montage QA → final montage.** You just review and give second-level feedback.
+
+You can also run a scene capture directly:
+
+```bash
+SCR=/tmp/demoscratch APP=http://localhost:3000 LABEL="1. My feature" node cap_scene.js
+# -> {"waitMs":12300,"webm":"/tmp/demoscratch/clips_raw/....webm"}
+
+source scripts/postprocess.sh
+speedup clips_raw/scene.webm clips/1_feature.mp4 12.3 40.1 9   # compress the wait window
+montage clips/1_feature.mp4 check.png                          # 3×3 eyeball QA (never skip)
+```
+
+---
+
+## Install for your agent
+
+The skill ships one shared core (`scripts/`, `references/playbook.md`) plus a thin entry file per agent. Drop the whole folder into your project (or clone it), and your agent picks up its own file automatically.
+
+![one skill, every coding agent](assets/agents.svg)
+
+| Agent | Entry file it reads | Where to put it |
+|---|---|---|
+| **Claude Code** | `SKILL.md` | `~/.claude/skills/demo-video/` (or `.claude/skills/demo-video/` in a project) |
+| **Cursor** | `.cursor/rules/demo-video.mdc` | project root |
+| **Windsurf** | `.windsurfrules` | project root |
+| **GitHub Copilot** | `.github/copilot-instructions.md` | project root |
+| **Codex · Gemini CLI · Aider · Jules · Amp** | `AGENTS.md` | project root |
+| **Any other agent** | point its rules file at `references/playbook.md` | — |
+
+The one-liner installer copies the right files for you:
+
+```bash
+# from the repo root
+./install.sh claude   /path/to/your/project     # or: cursor | windsurf | copilot | agents | all
+```
+
+Every entry file points at the same `scripts/` and `references/playbook.md`, so there's a single source of truth — no drift between agents.
+
+---
+
+## The workflow (fixed order — each step earns its place)
+
+| # | Step | Why it's here |
+|---|------|---------------|
+| 1 | **Storyboard first, shoot after approval** | A per-scene table `[enter · action · input · zoom · speed-up window · subtitle · label]` prevents long re-shoot loops. |
+| 2 | **Environment check** | Confirm the target server is alive with `curl`; **never kill a server the user started.** Install `playwright-core` + confirm `ffmpeg`. |
+| 3 | **One PoC scene → approval** | Get the *tone* (subtitle style, cursor speed, zoom ratio) right on one scene before making ten. |
+| 4 | **Capture scenes** | Copy `cap_scene.template.js`, replace only the `SEQUENCE` block. 3+ scenes → one `gen.js` taking a scene number. |
+| 5 | **Post-process + montage QA** | Speed up the wait window → mp4 → **3×3 montage eyeball check** (subtitle overlap / wrong zoom don't show in metrics). |
+| 6 | **Montage + real playback** | Concat with `-c copy`, spot-check frames, confirm with the user's *real playback*. That's the completion condition. |
+
+Full detail — pitfall catalog, overlay parameters, the standard scene sequence, storyboard template, and cross-platform notes — lives in **[`references/playbook.md`](references/playbook.md)**.
+
+---
+
+## Non-negotiable pitfalls (all hit in production)
+
+- **`await ctx.close()` before `browser.close()`** — otherwise the `.webm` is never flushed and you get an empty file.
+- **`goto` with `waitUntil:'networkidle'`** — otherwise you film the initial loading render.
+- **Never a fixed `sleep` for LLM waits** — response time varies every run; detect the result with `waitForFunction` and record `waitMs`.
+- **Overlay must be a child of `<html>`** — under `<body>` it gets scaled by the zoom.
+- **Speed-up on wait windows is mandatory** — 30s of un-sped LLM wait is when the viewer leaves.
+- **Completion is a triple check** — montage eyeball + spot frames + user real playback. Automated metrics are secondary.
+
+---
+
+## Repository layout
+
+```
+demo-video-skill/
+├── SKILL.md                          # Claude Code entry (bilingual trigger)
+├── AGENTS.md                         # Codex / Gemini CLI / Aider / Jules entry
+├── .cursor/rules/demo-video.mdc      # Cursor entry
+├── .windsurfrules                    # Windsurf entry
+├── .github/copilot-instructions.md   # GitHub Copilot entry
+├── references/
+│   └── playbook.md                   # full detail — the single source of truth
+├── scripts/
+│   ├── cap_scene.template.js         # scene-capture skeleton (cross-platform Chrome)
+│   └── postprocess.sh                # ffmpeg recipes: speedup · montage · concat · spotcheck
+├── assets/                           # the diagrams in this README
+└── install.sh                        # copy the right entry files into your project
+```
+
+---
+
+## FAQ
+
+**Does this record my screen?** No. Playwright drives a headless browser and records *that* — your desktop, other windows, and your real cursor never appear.
+
+**Will it touch my dev server?** No. The skill checks liveness with `curl` and is explicitly instructed never to kill a server you started.
+
+**No Chrome installed?** Run `npx playwright install chromium` and it uses Playwright's bundled build. Set `CHROME_PATH` to force a specific browser.
+
+**Windows?** The capture script is cross-platform. Run `postprocess.sh` under WSL or Git Bash (the ffmpeg filter strings are identical), or port the functions to PowerShell.
+
+**My subtitles need CJK / emoji.** Use real Chrome (auto-preferred) for correct font rendering. On minimal Linux containers, install `fonts-noto-cjk`.
+
+**Is this for motion-graphic teasers?** No — this is for *real screen-operation* demos. For animated/motion-graphic intros, use a different tool.
+
+---
+
+## Credits & license
+
+Distilled from a real production run of an AI product feature demo. Contributions welcome — open an issue or PR.
+
+Released under the [MIT License](LICENSE).

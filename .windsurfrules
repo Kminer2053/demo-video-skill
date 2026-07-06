@@ -1,0 +1,23 @@
+# Demo Video capability (Playwright + ffmpeg)
+
+When the user asks for a demo video, feature walkthrough, product demo, or screen recording of a
+localhost app — even if they don't say "video" (e.g. "make something that shows this running") —
+produce it by driving and recording the real running app headlessly with Playwright and baking in
+overlays in code. This is for real screen-operation demos, not motion-graphic teasers.
+
+Core ideas:
+1. Overlay (subtitle bar, feature label, fake cursor) is injected on `document.documentElement`
+   (html), not `body`, so body-level zoom does not scale it.
+2. A fake cursor (SVG + CSS transition) stages the mouse — the real cursor is invisible headless.
+3. LLM/loading waits use `waitForFunction`, never a fixed sleep; record `waitMs` and speed-compress
+   only that window 6–9x with ffmpeg.
+
+Fixed workflow: storyboard table + approval → environment check (NEVER kill the user's server) →
+one PoC scene + tone approval → capture with scripts/cap_scene.template.js (replace only the
+SEQUENCE block) → post-process + 3x3 montage eyeball check per scene with scripts/postprocess.sh →
+concat montage → confirm with user real playback.
+
+Non-negotiables: ctx.close() before browser.close() (flushes webm); goto with
+waitUntil:'networkidle'; wait-window speed-up is mandatory.
+
+Read references/playbook.md for full detail. See SKILL.md / AGENTS.md for the complete skill.

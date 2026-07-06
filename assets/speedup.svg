@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 360" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <rect width="1080" height="360" rx="18" fill="#0f1220"/>
+  <text x="40" y="46" fill="#e5e7eb" font-size="24" font-weight="700">The dead-air trick</text>
+  <text x="40" y="72" fill="#9ca3af" font-size="15">Only the LLM/loading wait is compressed — real interaction stays at real speed.</text>
+
+  <!-- BEFORE -->
+  <text x="40" y="122" fill="#9ca3af" font-size="14" font-weight="700">RAW capture</text>
+  <g transform="translate(40,134)">
+    <rect x="0" y="0" width="180" height="46" rx="6" fill="#2563eb"/>
+    <text x="90" y="28" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">interaction</text>
+
+    <rect x="182" y="0" width="620" height="46" rx="6" fill="#3a2a12" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="492" y="23" fill="#fbbf24" font-size="13" text-anchor="middle" font-weight="700">LLM wait — 28s of dead-air</text>
+    <text x="492" y="40" fill="#a1743a" font-size="11" text-anchor="middle">viewer leaves here</text>
+
+    <rect x="804" y="0" width="156" height="46" rx="6" fill="#2563eb"/>
+    <text x="882" y="28" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">result</text>
+  </g>
+  <text x="40" y="206" fill="#64748b" font-size="12">≈ 42s total</text>
+
+  <!-- arrow -->
+  <g transform="translate(520,224)">
+    <path d="M0 0 L0 22" stroke="#34d399" stroke-width="2.5" marker-end="url(#ar2)"/>
+    <text x="16" y="18" fill="#34d399" font-size="13" font-weight="700">ffmpeg — speed up [A,B] by 9× only</text>
+  </g>
+
+  <!-- AFTER -->
+  <text x="40" y="278" fill="#9ca3af" font-size="14" font-weight="700">FINAL clip</text>
+  <g transform="translate(40,290)">
+    <rect x="0" y="0" width="180" height="46" rx="6" fill="#2563eb"/>
+    <text x="90" y="28" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">interaction</text>
+
+    <rect x="182" y="0" width="70" height="46" rx="6" fill="#134e33" stroke="#34d399" stroke-width="1.5"/>
+    <text x="217" y="23" fill="#6ee7b7" font-size="12" text-anchor="middle" font-weight="700">wait</text>
+    <text x="217" y="39" fill="#6ee7b7" font-size="11" text-anchor="middle">3s</text>
+
+    <rect x="254" y="0" width="156" height="46" rx="6" fill="#2563eb"/>
+    <text x="332" y="28" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">result</text>
+  </g>
+  <text x="40" y="356" fill="#64748b" font-size="12">≈ 17s total — tight and watchable</text>
+
+  <defs>
+    <marker id="ar2" markerWidth="9" markerHeight="9" refX="4" refY="8" orient="auto">
+      <path d="M0 0 L8 0 L4 8 Z" fill="#34d399"/>
+    </marker>
+  </defs>
+</svg>

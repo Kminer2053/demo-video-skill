@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 470" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <rect width="1080" height="470" rx="18" fill="#0f1220"/>
+  <text x="40" y="46" fill="#e5e7eb" font-size="24" font-weight="700">How it works</text>
+  <text x="40" y="72" fill="#9ca3af" font-size="15">Your running app in → a finished mp4 out. No recorder in the loop.</text>
+
+  <!-- lane 1: capture -->
+  <g transform="translate(40,110)">
+    <rect width="1000" height="150" rx="12" fill="#141827" stroke="#233047" stroke-width="1"/>
+    <text x="20" y="28" fill="#60a5fa" font-size="13" font-weight="700" letter-spacing="1">CAPTURE  ·  Playwright headless</text>
+
+    <!-- node: app -->
+    <g transform="translate(20,48)">
+      <rect width="150" height="84" rx="10" fill="#0d1830" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="75" y="34" fill="#e5e7eb" font-size="15" font-weight="700" text-anchor="middle">Your web app</text>
+      <text x="75" y="56" fill="#9ca3af" font-size="12" text-anchor="middle">localhost:3000</text>
+      <text x="75" y="72" fill="#9ca3af" font-size="12" text-anchor="middle">(untouched)</text>
+    </g>
+    <path d="M175 90 L205 90" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+    <!-- node: drive -->
+    <g transform="translate(210,48)">
+      <rect width="170" height="84" rx="10" fill="#171a2b" stroke="#334155" stroke-width="1.2"/>
+      <text x="85" y="30" fill="#e5e7eb" font-size="14" font-weight="700" text-anchor="middle">Drive like a human</text>
+      <text x="85" y="52" fill="#9ca3af" font-size="12" text-anchor="middle">click · type(delay:55)</text>
+      <text x="85" y="70" fill="#9ca3af" font-size="12" text-anchor="middle">scroll · waitForFunction</text>
+    </g>
+    <path d="M385 90 L415 90" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+    <!-- node: overlay -->
+    <g transform="translate(420,48)">
+      <rect width="170" height="84" rx="10" fill="#171a2b" stroke="#334155" stroke-width="1.2"/>
+      <text x="85" y="30" fill="#e5e7eb" font-size="14" font-weight="700" text-anchor="middle">Bake overlays</text>
+      <text x="85" y="52" fill="#9ca3af" font-size="12" text-anchor="middle">subtitle · label</text>
+      <text x="85" y="70" fill="#9ca3af" font-size="12" text-anchor="middle">fake cursor · zoom</text>
+    </g>
+    <path d="M595 90 L625 90" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+    <!-- node: record -->
+    <g transform="translate(630,48)">
+      <rect width="150" height="84" rx="10" fill="#171a2b" stroke="#334155" stroke-width="1.2"/>
+      <text x="75" y="34" fill="#e5e7eb" font-size="14" font-weight="700" text-anchor="middle">Record</text>
+      <text x="75" y="56" fill="#9ca3af" font-size="12" text-anchor="middle">recordVideo</text>
+      <text x="75" y="72" fill="#9ca3af" font-size="12" text-anchor="middle">→ scene.webm</text>
+    </g>
+    <path d="M785 90 L815 90" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+    <!-- node: waitMs out -->
+    <g transform="translate(820,48)">
+      <rect width="160" height="84" rx="10" fill="#0d1a14" stroke="#34d399" stroke-width="1.5"/>
+      <text x="80" y="34" fill="#e5e7eb" font-size="14" font-weight="700" text-anchor="middle">{ waitMs, webm }</text>
+      <text x="80" y="56" fill="#9ca3af" font-size="12" text-anchor="middle">stdout JSON</text>
+      <text x="80" y="72" fill="#9ca3af" font-size="12" text-anchor="middle">→ feeds speed-up</text>
+    </g>
+  </g>
+
+  <!-- connector down -->
+  <path d="M540 260 L540 292" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- lane 2: post -->
+  <g transform="translate(40,300)">
+    <rect width="1000" height="140" rx="12" fill="#141827" stroke="#233047" stroke-width="1"/>
+    <text x="20" y="28" fill="#fbbf24" font-size="13" font-weight="700" letter-spacing="1">POST-PROCESS  ·  ffmpeg</text>
+
+    <g transform="translate(20,46)">
+      <rect width="180" height="76" rx="10" fill="#171a2b" stroke="#334155" stroke-width="1.2"/>
+      <text x="90" y="30" fill="#e5e7eb" font-size="14" font-weight="700" text-anchor="middle">Speed up dead-air</text>
+      <text x="90" y="52" fill="#fbbf24" font-size="12" text-anchor="middle">LLM wait 6–9× only</text>
+      <text x="90" y="68" fill="#9ca3af" font-size="11" text-anchor="middle">28s → 3s (measured)</text>
+    </g>
+    <path d="M205 84 L235 84" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+    <g transform="translate(240,46)">
+      <rect width="160" height="76" rx="10" fill="#171a2b" stroke="#334155" stroke-width="1.2"/>
+      <text x="80" y="34" fill="#e5e7eb" font-size="14" font-weight="700" text-anchor="middle">webm → mp4</text>
+      <text x="80" y="56" fill="#9ca3af" font-size="12" text-anchor="middle">30fps H.264</text>
+    </g>
+    <path d="M405 84 L435 84" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+    <g transform="translate(440,46)">
+      <rect width="180" height="76" rx="10" fill="#171a2b" stroke="#334155" stroke-width="1.2"/>
+      <text x="90" y="30" fill="#e5e7eb" font-size="14" font-weight="700" text-anchor="middle">3×3 montage QA</text>
+      <text x="90" y="52" fill="#9ca3af" font-size="12" text-anchor="middle">eyeball each scene</text>
+      <text x="90" y="68" fill="#9ca3af" font-size="11" text-anchor="middle">(never skipped)</text>
+    </g>
+    <path d="M625 84 L655 84" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+    <g transform="translate(660,46)">
+      <rect width="150" height="76" rx="10" fill="#171a2b" stroke="#334155" stroke-width="1.2"/>
+      <text x="75" y="34" fill="#e5e7eb" font-size="14" font-weight="700" text-anchor="middle">Concat</text>
+      <text x="75" y="56" fill="#9ca3af" font-size="12" text-anchor="middle">-c copy montage</text>
+    </g>
+    <path d="M815 84 L845 84" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+
+    <g transform="translate(850,46)">
+      <rect width="130" height="76" rx="10" fill="#0d1a14" stroke="#34d399" stroke-width="1.5"/>
+      <text x="65" y="34" fill="#e5e7eb" font-size="15" font-weight="700" text-anchor="middle">final.mp4</text>
+      <text x="65" y="56" fill="#9ca3af" font-size="12" text-anchor="middle">6–7 min</text>
+    </g>
+  </g>
+
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L7 4 L0 8 Z" fill="#475569"/>
+    </marker>
+  </defs>
+</svg>
