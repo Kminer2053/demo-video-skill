@@ -9,7 +9,7 @@ that drives it.
 - **`capture.js`** — the showcase scene: intro subtitle → fake cursor + real typing → detected LLM
   wait → result → zoom → outro. Emits `{ waitMs, webm }`.
 - **`app.ko.html` · `capture.ko.js`** — the Korean-localized variant that produced
-  [`assets/demo.ko.gif`](../../assets/demo.ko.gif) (used in [README.ko.md](../../README.ko.md)).
+  [`assets/demo.ko.gif`](../../assets/demo.ko.gif) (used in the Korean [README.md](../../README.md)).
   Same flow, Korean UI and subtitles. Serve `app.ko.html` and run `capture.ko.js` the same way.
 
 ## Reproduce it
